@@ -5,7 +5,7 @@ import { Platform } from "react-native";
 import { captureError } from "../monitoring/monitoring";
 
 export type ExpoPushToken = { token: string; platform: "ios" | "android"; projectId: string };
-Notifications.setNotificationHandler({ handleNotification: async () => ({ shouldShowBanner: true, shouldShowList: true, shouldPlaySound: true, shouldSetBadge: true }) });
+if (Platform.OS !== "web") Notifications.setNotificationHandler({ handleNotification: async () => ({ shouldShowBanner: true, shouldShowList: true, shouldPlaySound: true, shouldSetBadge: true }) });
 
 export async function requestPushPermission(): Promise<boolean> {
   try {

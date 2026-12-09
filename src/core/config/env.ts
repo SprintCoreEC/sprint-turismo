@@ -8,6 +8,7 @@ export const env = {
     (__DEV__ ? "development" : "production"),
   supabaseUrl: trim(process.env.EXPO_PUBLIC_SUPABASE_URL),
   supabaseAnonKey: trim(process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY),
+  googleMapsApiKey: trim(process.env.EXPO_PUBLIC_GOOGLE_MAPS_API_KEY),
 };
 
 export const hasSupabaseConfig = Boolean(

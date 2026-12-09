@@ -1,4 +1,5 @@
 import * as Notifications from "expo-notifications";
+import { Platform } from "react-native";
 import { getExpoPushToken, requestPushPermission } from "./pushNotifications";
 import type { DeviceTokenRegistrar, NotificationPayload, NotificationRouteResolver, PushToken } from "./types";
 
@@ -15,11 +16,13 @@ export function toNotificationPayload(response: Notifications.NotificationRespon
 }
 
 export function subscribeToNotificationOpens(onOpen: (payload: NotificationPayload) => void): () => void {
+  if (Platform.OS === "web") return () => undefined;
   const subscription = Notifications.addNotificationResponseReceivedListener((response) => onOpen(toNotificationPayload(response)));
   return () => subscription.remove();
 }
 
 export async function getInitialNotification(): Promise<NotificationPayload | null> {
+  if (Platform.OS === "web") return null;
   const response = Notifications.getLastNotificationResponse();
   return response ? toNotificationPayload(response) : null;
 }

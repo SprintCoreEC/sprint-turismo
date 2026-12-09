@@ -1,0 +1,62 @@
+- generic [ref=e10]:
+  - generic [ref=e100]:
+    - generic [ref=e101]: Tu ruta inteligente
+    - generic [ref=e102]: Convierte tiempo, presupuesto e intereses en un plan local.
+    - generic [ref=e103]:
+      - generic [ref=e104]: ASISTENTE VITMAP · DEMO
+      - generic [ref=e105]: “Tengo $30 y 4 horas. Quiero descubrir cultura.”
+      - generic [ref=e106]:
+        - generic [ref=e107]:
+          - generic [ref=e108]: Presupuesto USD
+          - textbox "Presupuesto en dólares" [ref=e109]: "30"
+        - generic [ref=e110]:
+          - generic [ref=e111]: Horas disponibles
+          - textbox "Horas disponibles" [ref=e112]: "4"
+      - generic [ref=e114]:
+        - button "Naturaleza" [ref=e115] [cursor=pointer]
+        - button "Aventura" [ref=e117] [cursor=pointer]
+        - button "Gastronomía" [ref=e119] [cursor=pointer]
+        - button "Cultura" [ref=e121] [cursor=pointer]
+        - button "Entretenimiento" [ref=e123] [cursor=pointer]
+        - button "Alojamiento" [ref=e125] [cursor=pointer]
+    - generic [ref=e127]:
+      - generic [ref=e128]: Vista previa de la ruta
+      - generic [ref=e129]: 1. Museo de Sitio Quitsato → 2. Mitad del Mundo
+      - generic [ref=e130]: El mapa interactivo de Google está disponible en Android y iOS.
+    - generic [ref=e131]:
+      - generic [ref=e132]:
+        - generic [ref=e133]: "2"
+        - generic [ref=e134]: paradas
+      - generic [ref=e135]:
+        - generic [ref=e136]: 3 h 55
+        - generic [ref=e137]: estimado
+      - generic [ref=e138]:
+        - generic [ref=e139]: $20
+        - generic [ref=e140]: aproximado
+    - generic [ref=e141]: Itinerario sugerido
+    - generic [ref=e142]:
+      - generic [ref=e143]: "1"
+      - generic [ref=e147]:
+        - generic [ref=e148]: Mar–Dom · 09:00–17:00
+        - generic [ref=e149]: Museo de Sitio Quitsato
+        - generic [ref=e150]: 1 h 30 min · $8 · Cultura
+    - generic [ref=e151]:
+      - generic [ref=e152]: "2"
+      - generic [ref=e155]:
+        - generic [ref=e156]: Lun–Dom · 09:00–17:00
+        - generic [ref=e157]: Mitad del Mundo
+        - generic [ref=e158]: 2 h · $12 · Entretenimiento
+    - generic [ref=e159]: Ruta estimada con datos demo. Confirma horarios, precios y condiciones con cada establecimiento antes de salir.
+    - button "Regenerar ruta" [ref=e161] [cursor=pointer]
+  - generic [ref=e78]:
+    - tab "Inicio" [ref=e163] [cursor=pointer]:
+      - generic [ref=e80]: 
+    - tab "Explorar" [ref=e82] [cursor=pointer]:
+      - generic [ref=e83]: 
+    - tab "Rutas, pestaña activa" [active] [ref=e164] [cursor=pointer]:
+      - generic [ref=e86]: 
+      - generic [ref=e87]: Rutas
+    - tab "Ofertas" [ref=e88] [cursor=pointer]:
+      - generic [ref=e89]: 
+    - tab "Perfil" [ref=e91] [cursor=pointer]:
+      - generic [ref=e92]: 

@@ -1,93 +1,206 @@
-import { useState } from "react";
-import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { useMemo, useState } from "react";
+import {
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+  useWindowDimensions,
+} from "react-native";
+import { categories, places, type Category, type Place } from "../data/tourism";
+import { SmartRouteMap } from "../features/routes/SmartRouteMap";
+import { PageHeader } from "../shared/components/PageHeader";
 import { lightTheme } from "../shared/theme/theme";
 
-export function RoutesScreen() {
-  const [generated, setGenerated] = useState(true);
-  return (
-    <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.content}>
-      <Text style={styles.title}>Tu ruta</Text>
-      <Text style={styles.subtitle}>Diseñada para tu tiempo y presupuesto</Text>
+const minutesFor = (duration: string) =>
+  Number(duration.match(/(\d+)\s*h/)?.[1] ?? 0) * 60
+  + Number(duration.match(/(\d+)\s*min/)?.[1] ?? 0);
 
-      <View style={styles.map}>
-        <View style={[styles.mapRoad, styles.roadOne]} />
-        <View style={[styles.mapRoad, styles.roadTwo]} />
-        <View style={[styles.mapRoad, styles.roadThree]} />
-        <View style={[styles.stop, styles.stopOne]}><Text style={styles.stopText}>1</Text></View>
-        <View style={[styles.stop, styles.stopTwo]}><Text style={styles.stopText}>2</Text></View>
-        <View style={[styles.stop, styles.stopThree]}><Text style={styles.stopText}>3</Text></View>
-        <View style={styles.youAreHere}><Text style={styles.youText}>Tú</Text></View>
+function buildRoute(budget: number, hours: number, interest: Category, variation: number): Place[] {
+  let spent = 0;
+  let usedMinutes = 0;
+  const ranked = [...places].sort(
+    (a, b) => Number(b.category === interest) - Number(a.category === interest) || b.rating - a.rating,
+  );
+  const offset = variation % ranked.length;
+  return [...ranked.slice(offset), ...ranked.slice(0, offset)]
+    .filter((place) => {
+      const nextMinutes = minutesFor(place.duration) + (usedMinutes ? 25 : 0);
+      if (spent + place.price > budget || usedMinutes + nextMinutes > hours * 60) return false;
+      spent += place.price;
+      usedMinutes += nextMinutes;
+      return true;
+    })
+    .slice(0, 4);
+}
+
+export function RoutesScreen() {
+  const [budgetText, setBudgetText] = useState("30");
+  const [hoursText, setHoursText] = useState("4");
+  const [interest, setInterest] = useState<Category>("Cultura");
+  const [query, setQuery] = useState(0);
+  const { width } = useWindowDimensions();
+  const wide = width >= 820;
+  const budget = Math.max(0, Number(budgetText) || 0);
+  const hours = Math.max(1, Number(hoursText) || 1);
+  const route = useMemo(() => buildRoute(budget, hours, interest, query), [budget, hours, interest, query]);
+  const total = route.reduce((sum, place) => sum + place.price, 0);
+  const totalMinutes = route.reduce((sum, place) => sum + minutesFor(place.duration), 0)
+    + Math.max(0, route.length - 1) * 25;
+
+  return (
+    <ScrollView
+      showsVerticalScrollIndicator={false}
+      keyboardShouldPersistTaps="handled"
+      contentContainerStyle={[styles.content, wide && styles.contentWide]}
+    >
+      <PageHeader
+        title="Diseña tu recorrido"
+        subtitle="Ajusta tiempo, presupuesto e intereses para crear un plan local."
+      />
+
+      <View style={styles.assistant}>
+        <Text style={styles.promptTitle}>¿Qué te gustaría hacer hoy?</Text>
+        <Text style={styles.promptCopy}>
+          Con ${budget || 0} y {hours} {hours === 1 ? "hora" : "horas"} puedes descubrir {interest.toLowerCase()}.
+        </Text>
+        <View style={styles.inputs}>
+          <View style={styles.field}>
+            <Text style={styles.fieldLabel}>Presupuesto · USD</Text>
+            <TextInput
+              accessibilityLabel="Presupuesto en dólares"
+              value={budgetText}
+              onChangeText={setBudgetText}
+              keyboardType="decimal-pad"
+              style={styles.input}
+            />
+          </View>
+          <View style={styles.field}>
+            <Text style={styles.fieldLabel}>Tiempo · horas</Text>
+            <TextInput
+              accessibilityLabel="Horas disponibles"
+              value={hoursText}
+              onChangeText={setHoursText}
+              keyboardType="decimal-pad"
+              style={styles.input}
+            />
+          </View>
+        </View>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
+          {categories.map(({ name }) => {
+            const selected = interest === name;
+            return (
+              <Pressable
+                key={name}
+                accessibilityRole="button"
+                accessibilityState={{ selected }}
+                onPress={() => setInterest(name)}
+                style={[styles.chip, selected && styles.chipActive]}
+              >
+                <Text style={[styles.chipText, selected && styles.chipTextActive]}>{name}</Text>
+              </Pressable>
+            );
+          })}
+        </ScrollView>
       </View>
+
+      {route.length ? (
+        <SmartRouteMap places={route} />
+      ) : (
+        <View style={styles.empty}>
+          <Text style={styles.emptyTitle}>Ajusta tu plan</Text>
+          <Text style={styles.emptyText}>Aumenta el tiempo o presupuesto para encontrar una experiencia.</Text>
+        </View>
+      )}
 
       <View style={styles.summary}>
-        <View style={styles.metric}><Text style={styles.metricValue}>18 km</Text><Text style={styles.metricLabel}>distancia</Text></View>
-        <View style={styles.metric}><Text style={styles.metricValue}>4 h</Text><Text style={styles.metricLabel}>duración</Text></View>
-        <View style={styles.metric}><Text style={styles.metricValue}>$24</Text><Text style={styles.metricLabel}>aproximado</Text></View>
+        <View style={styles.metric}>
+          <Text style={styles.metricValue}>{route.length}</Text>
+          <Text style={styles.metricLabel}>paradas</Text>
+        </View>
+        <View style={styles.metric}>
+          <Text style={styles.metricValue}>{Math.floor(totalMinutes / 60)} h {totalMinutes % 60 || ""}</Text>
+          <Text style={styles.metricLabel}>duración estimada</Text>
+        </View>
+        <View style={[styles.metric, styles.metricLast]}>
+          <Text style={styles.metricValue}>${total}</Text>
+          <Text style={styles.metricLabel}>costo aprox.</Text>
+        </View>
       </View>
 
-      <View style={styles.controls}>
-        <View style={styles.control}><Text style={styles.controlLabel}>Tiempo</Text><Text style={styles.controlValue}>4 horas</Text></View>
-        <View style={styles.control}><Text style={styles.controlLabel}>Presupuesto</Text><Text style={styles.controlValue}>$30</Text></View>
-        <View style={styles.control}><Text style={styles.controlLabel}>Interés</Text><Text style={styles.controlValue}>Cultura</Text></View>
+      <View style={styles.itineraryHeading}>
+        <Text style={styles.sectionTitle}>Paradas de tu ruta</Text>
+        <Text style={styles.demoLabel}>DATOS DEMO</Text>
       </View>
-
-      <Text style={styles.sectionTitle}>Itinerario</Text>
-      {[
-        ["09:00", "Museo de Sitio Quitsato", "1 h 30 min", "$8"],
-        ["11:00", "Mercado El Arenal", "1 h", "$6"],
-        ["13:30", "Mitad del Mundo", "1 h 30 min", "$10"],
-      ].map((stop, index) => (
-        <View key={stop[1]} style={styles.stopRow}>
+      {route.map((place, index) => (
+        <View key={place.id} style={styles.stopRow}>
           <View style={styles.timeline}>
-            <View style={styles.timelineDot} />
-            {index < 2 ? <View style={styles.timelineLine} /> : null}
+            <View style={styles.timelineDot}><Text style={styles.timelineNumber}>{index + 1}</Text></View>
+            {index < route.length - 1 ? <View style={styles.timelineLine} /> : null}
           </View>
           <View style={styles.stopCard}>
-            <Text style={styles.time}>{stop[0]}</Text>
-            <Text style={styles.stopName}>{stop[1]}</Text>
-            <Text style={styles.stopMeta}>{stop[2]} · entrada aprox. {stop[3]}</Text>
+            <Text style={styles.time}>{place.hours}</Text>
+            <Text style={styles.stopName}>{place.name}</Text>
+            <Text style={styles.stopMeta}>{place.duration} · ${place.price} · {place.category}</Text>
           </View>
         </View>
       ))}
 
-      <Pressable style={styles.generate} onPress={() => setGenerated(!generated)}>
-        <Text style={styles.generateText}>{generated ? "Regenerar ruta" : "Ruta optimizada"}</Text>
+      <View style={styles.disclaimer}>
+        <Text style={styles.disclaimerText}>
+          Confirma horarios, precios y condiciones con cada establecimiento antes de salir.
+        </Text>
+      </View>
+      <Pressable
+        accessibilityRole="button"
+        onPress={() => setQuery((value) => value + 1)}
+        style={({ pressed }) => [styles.generate, pressed && styles.generatePressed]}
+      >
+        <Text style={styles.generateText}>Generar otra ruta</Text>
       </Pressable>
     </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  content: { padding: 20, paddingBottom: 30, gap: 14 },
-  title: { color: lightTheme.colors.text, fontSize: 30, fontWeight: "800" },
-  subtitle: { color: lightTheme.colors.muted, marginTop: -8, marginBottom: 2 },
-  map: { height: 220, borderRadius: 16, backgroundColor: lightTheme.colors.map, overflow: "hidden", borderWidth: 1, borderColor: lightTheme.colors.border },
-  mapRoad: { position: "absolute", height: 7, backgroundColor: "rgba(255,255,255,.78)", borderRadius: 4, transform: [{ rotate: "-18deg"}] },
-  roadOne: { width: 240, left: -20, top: 58 },
-  roadTwo: { width: 220, left: 120, top: 128, transform: [{ rotate: "28deg"}] },
-  roadThree: { width: 180, left: 30, top: 180, transform: [{ rotate: "8deg"}] },
-  stop: { position: "absolute", width: 38, height: 38, borderRadius: 19, backgroundColor: lightTheme.colors.primary, borderWidth: 4, borderColor: "white", alignItems: "center", justifyContent: "center" },
-  stopText: { color: "white", fontWeight: "900" },
-  stopOne: { left: 38, top: 142 }, stopTwo: { left: 154, top: 76 }, stopThree: { right: 28, top: 24 },
-  youAreHere: { position: "absolute", left: 12, top: 34, width: 44, height: 44, borderRadius: 22, backgroundColor: lightTheme.colors.ink, alignItems: "center", justifyContent: "center", borderWidth: 3, borderColor: "white" },
-  youText: { color: "white", fontSize: 12, fontWeight: "800" },
-  summary: { height: 74, borderRadius: 14, backgroundColor: lightTheme.colors.ink, flexDirection: "row", alignItems: "center" },
-  metric: { flex: 1, alignItems: "center", borderRightWidth: 1, borderRightColor: "rgba(255,255,255,.15)" },
-  metricValue: { color: "white", fontSize: 17, fontWeight: "900" },
-  metricLabel: { color: "#CBD4CE", fontSize: 11, marginTop: 3 },
-  controls: { flexDirection: "row", gap: 8 },
-  control: { flex: 1, minHeight: 66, borderRadius: 12, borderWidth: 1, borderColor: lightTheme.colors.border, backgroundColor: "white", padding: 10, justifyContent: "center" },
-  controlLabel: { color: lightTheme.colors.muted, fontSize: 11 },
-  controlValue: { color: lightTheme.colors.text, fontSize: 13, fontWeight: "800", marginTop: 5 },
-  sectionTitle: { color: lightTheme.colors.text, fontSize: 20, fontWeight: "800", marginTop: 4 },
-  stopRow: { minHeight: 94, flexDirection: "row" },
-  timeline: { width: 28, alignItems: "center" },
-  timelineDot: { width: 12, height: 12, borderRadius: 6, backgroundColor: lightTheme.colors.primary, marginTop: 15 },
-  timelineLine: { width: 3, flex: 1, backgroundColor: lightTheme.colors.border, marginTop: 4 },
-  stopCard: { flex: 1, height: 82, borderRadius: 12, borderWidth: 1, borderColor: lightTheme.colors.border, backgroundColor: "white", padding: 11 },
-  time: { color: lightTheme.colors.primary, fontSize: 11, fontWeight: "900" },
-  stopName: { color: lightTheme.colors.text, fontSize: 16, fontWeight: "800", marginTop: 3 },
-  stopMeta: { color: lightTheme.colors.muted, fontSize: 12, marginTop: 5 },
-  generate: { height: 52, borderRadius: 12, backgroundColor: lightTheme.colors.primary, alignItems: "center", justifyContent: "center" },
-  generateText: { color: "white", fontSize: 16, fontWeight: "900" },
+  content: { width: "100%", alignSelf: "center", maxWidth: 1120, padding: 20, paddingBottom: 34, gap: 16 },
+  contentWide: { paddingHorizontal: 32, paddingTop: 26, gap: 18 },
+  assistant: { borderRadius: 14, borderWidth: 1, borderColor: lightTheme.colors.border, backgroundColor: lightTheme.colors.surface, padding: 16, gap: 12 },
+  promptTitle: { color: lightTheme.colors.text, fontSize: 17, fontWeight: "700" },
+  promptCopy: { color: lightTheme.colors.muted, fontSize: 13, lineHeight: 19, marginTop: -7 },
+  inputs: { flexDirection: "row", gap: 10 },
+  field: { flex: 1, gap: 5 },
+  fieldLabel: { color: lightTheme.colors.muted, fontSize: 11, fontWeight: "600" },
+  input: { height: 46, borderRadius: 10, borderWidth: 1, borderColor: lightTheme.colors.border, paddingHorizontal: 13, backgroundColor: lightTheme.colors.background, color: lightTheme.colors.text, fontSize: 16, fontWeight: "700" },
+  chips: { gap: 8, paddingVertical: 1 },
+  chip: { minHeight: 44, borderRadius: 9, borderWidth: 1, borderColor: lightTheme.colors.border, paddingHorizontal: 11, justifyContent: "center" },
+  chipActive: { backgroundColor: lightTheme.colors.ink, borderColor: lightTheme.colors.ink },
+  chipText: { color: lightTheme.colors.text, fontSize: 11, fontWeight: "600" },
+  chipTextActive: { color: "white" },
+  summary: { minHeight: 70, borderRadius: 12, borderWidth: 1, borderColor: lightTheme.colors.border, backgroundColor: lightTheme.colors.surface, flexDirection: "row", alignItems: "center" },
+  metric: { flex: 1, minHeight: 44, alignItems: "center", justifyContent: "center", borderRightWidth: 1, borderRightColor: lightTheme.colors.border },
+  metricLast: { borderRightWidth: 0 },
+  metricValue: { color: lightTheme.colors.text, fontSize: 16, fontWeight: "800", fontVariant: ["tabular-nums"] },
+  metricLabel: { color: lightTheme.colors.muted, fontSize: 10, marginTop: 3 },
+  itineraryHeading: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginTop: 3 },
+  sectionTitle: { color: lightTheme.colors.text, fontSize: 19, fontWeight: "800" },
+  demoLabel: { color: lightTheme.colors.muted, fontSize: 9, letterSpacing: 0.6, fontWeight: "700" },
+  stopRow: { minHeight: 96, flexDirection: "row" },
+  timeline: { width: 34, alignItems: "center" },
+  timelineDot: { width: 24, height: 24, borderRadius: 12, alignItems: "center", justifyContent: "center", backgroundColor: lightTheme.colors.primary, marginTop: 12 },
+  timelineNumber: { color: "white", fontSize: 10, fontWeight: "800" },
+  timelineLine: { width: 2, flex: 1, backgroundColor: lightTheme.colors.border, marginTop: 4 },
+  stopCard: { flex: 1, minHeight: 84, borderRadius: 12, borderWidth: 1, borderColor: lightTheme.colors.border, backgroundColor: lightTheme.colors.surface, padding: 12, justifyContent: "center" },
+  time: { color: lightTheme.colors.primary, fontSize: 10, fontWeight: "700" },
+  stopName: { color: lightTheme.colors.text, fontSize: 15, fontWeight: "700", marginTop: 4 },
+  stopMeta: { color: lightTheme.colors.muted, fontSize: 11, marginTop: 5 },
+  disclaimer: { borderRadius: 10, backgroundColor: lightTheme.colors.secondary, padding: 12 },
+  disclaimerText: { color: lightTheme.colors.green, fontSize: 12, lineHeight: 17 },
+  generate: { minHeight: 48, borderRadius: 10, backgroundColor: lightTheme.colors.primary, alignItems: "center", justifyContent: "center" },
+  generatePressed: { opacity: 0.84 },
+  generateText: { color: "white", fontSize: 14, fontWeight: "700" },
+  empty: { minHeight: 180, borderRadius: 14, padding: 20, alignItems: "center", justifyContent: "center", backgroundColor: lightTheme.colors.secondary },
+  emptyTitle: { color: lightTheme.colors.text, fontSize: 17, fontWeight: "700" },
+  emptyText: { color: lightTheme.colors.muted, lineHeight: 20, textAlign: "center", marginTop: 7 },
 });

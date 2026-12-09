@@ -1,0 +1,142 @@
+[    1090ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://127.0.0.1:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:58173
+[    1286ms] [WARNING] [expo-notifications] Listening to push token changes is not yet fully supported on web. Adding a listener will have no effect. @ http://127.0.0.1:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:96029
+[    1301ms] [LOG] Running application "main" with appParams:
+ {rootTag: #root, hydrate: undefined} 
+Development-level warnings: ON.
+Performance optimizations: OFF. @ http://127.0.0.1:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:96029
+[    1568ms] UnavailabilityError: The method or property ExpoNotifications.getLastNotificationResponse is not available on web, are you sure you've linked all the native dependencies properly?
+    at Object.getLastNotificationResponse (http://127.0.0.1:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:211529:13)
+    at getInitialNotification (http://127.0.0.1:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:202211:36)
+    at http://127.0.0.1:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:202139:60
+    at react-stack-bottom-frame (http://127.0.0.1:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:57521:20)
+    at runWithFiberInDEV (http://127.0.0.1:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:45440:70)
+    at commitHookEffectListMount (http://127.0.0.1:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:50430:620)
+    at commitHookPassiveMountEffects (http://127.0.0.1:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:50467:58)
+    at commitPassiveMountOnFiber (http://127.0.0.1:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:51369:27)
+    at recursivelyTraversePassiveMountEffects (http://127.0.0.1:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:51360:106)
+    at commitPassiveMountOnFiber (http://127.0.0.1:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:51409:11)
+    at recursivelyTraversePassiveMountEffects (http://127.0.0.1:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:51360:106)
+    at commitPassiveMountOnFiber (http://127.0.0.1:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:51368:11)
+    at recursivelyTraversePassiveMountEffects (http://127.0.0.1:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:51360:106)
+    at commitPassiveMountOnFiber (http://127.0.0.1:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:51409:11)
+    at recursivelyTraversePassiveMountEffects (http://127.0.0.1:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:51360:106)
+    at commitPassiveMountOnFiber (http://127.0.0.1:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:51409:11)
+    at recursivelyTraversePassiveMountEffects (http://127.0.0.1:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:51360:106)
+    at commitPassiveMountOnFiber (http://127.0.0.1:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:51409:11)
+    at recursivelyTraversePassiveMountEffects (http://127.0.0.1:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:51360:106)
+    at commitPassiveMountOnFiber (http://127.0.0.1:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:51368:11)
+    at recursivelyTraversePassiveMountEffects (http://127.0.0.1:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:51360:106)
+    at commitPassiveMountOnFiber (http://127.0.0.1:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:51368:11)
+    at recursivelyTraversePassiveMountEffects (http://127.0.0.1:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:51360:106)
+    at commitPassiveMountOnFiber (http://127.0.0.1:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:51368:11)
+    at recursivelyTraversePassiveMountEffects (http://127.0.0.1:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:51360:106)
+    at commitPassiveMountOnFiber (http://127.0.0.1:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:51409:11)
+    at recursivelyTraversePassiveMountEffects (http://127.0.0.1:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:51360:106)
+    at commitPassiveMountOnFiber (http://127.0.0.1:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:51368:11)
+    at recursivelyTraversePassiveMountEffects (http://127.0.0.1:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:51360:106)
+    at commitPassiveMountOnFiber (http://127.0.0.1:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:51409:11)
+    at recursivelyTraversePassiveMountEffects (http://127.0.0.1:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:51360:106)
+    at commitPassiveMountOnFiber (http://127.0.0.1:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:51368:11)
+    at recursivelyTraversePassiveMountEffects (http://127.0.0.1:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:51360:106)
+    at commitPassiveMountOnFiber (http://127.0.0.1:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:51368:11)
+    at recursivelyTraversePassiveMountEffects (http://127.0.0.1:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:51360:106)
+    at commitPassiveMountOnFiber (http://127.0.0.1:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:51372:11)
+    at recursivelyTraversePassiveMountEffects (http://127.0.0.1:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:51360:106)
+    at commitPassiveMountOnFiber (http://127.0.0.1:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:51368:11)
+    at recursivelyTraversePassiveMountEffects (http://127.0.0.1:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:51360:106)
+    at commitPassiveMountOnFiber (http://127.0.0.1:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:51372:11)
+    at recursivelyTraversePassiveMountEffects (http://127.0.0.1:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:51360:106)
+    at commitPassiveMountOnFiber (http://127.0.0.1:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:51372:11)
+    at recursivelyTraversePassiveMountEffects (http://127.0.0.1:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:51360:106)
+    at commitPassiveMountOnFiber (http://127.0.0.1:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:51409:11)
+    at recursivelyTraversePassiveMountEffects (http://127.0.0.1:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:51360:106)
+    at commitPassiveMountOnFiber (http://127.0.0.1:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:51368:11)
+    at recursivelyTraversePassiveMountEffects (http://127.0.0.1:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:51360:106)
+    at commitPassiveMountOnFiber (http://127.0.0.1:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:51372:11)
+    at recursivelyTraversePassiveMountEffects (http://127.0.0.1:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:51360:106)
+    at commitPassiveMountOnFiber (http://127.0.0.1:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:51368:11)
+[  350961ms] [WARNING] GoTrueClient@sb-yjlbtwqftvjwvyxekevu-auth-token:1 (2.90.1) 2026-12-09T21:22:18.602Z Multiple GoTrueClient instances detected in the same browser context. It is not an error, but this should be avoided as it may produce undefined behavior when used concurrently under the same storage key. @ http://127.0.0.1:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:96029
+[ 1929785ms] Error: UnableToResolveError Unable to resolve module ../../screens/HomeScreen from D:\GithubSprintCore\sprint-turismo\src\app\navigation\RootNavigator.tsx: 
+
+None of these files exist:
+  * src\screens\HomeScreen(.web.ts|.ts|.web.tsx|.tsx|.web.mjs|.mjs|.web.js|.js|.web.jsx|.jsx|.web.json|.json|.web.cjs|.cjs|.web.scss|.scss|.web.sass|.sass|.web.css|.css)
+  * src\screens\HomeScreen
+[0m [90m 2 |[39m [36mimport[39m { createNativeStackNavigator } [36mfrom[39m [32m"@react-navigation/native-stack"[39m[33m;[39m
+ [90m 3 |[39m [36mimport[39m [33mConstants[39m [36mfrom[39m [32m"expo-constants"[39m[33m;[39m
+[31m[1m>[22m[39m[90m 4 |[39m [36mimport[39m { [33mHomeScreen[39m } [36mfrom[39m [32m"../../screens/HomeScreen"[39m[33m;[39m
+ [90m   |[39m                             [31m[1m^[22m[39m
+ [90m 5 |[39m [36mimport[39m { [33mSignInScreen[39m } [36mfrom[39m [32m"../../screens/SignInScreen"[39m[33m;[39m
+ [90m 6 |[39m
+ [90m 7 |[39m [36mexport[39m type [33mRootStackParamList[39m [33m=[39m { [33mHome[39m[33m:[39m undefined[33m;[39m [33mSignIn[39m[33m:[39m undefined }[33m;[39m[0m
+    at showCompileError (http://127.0.0.1:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:41775:19)
+    at HMRClient.<anonymous> (http://127.0.0.1:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:41695:13)
+    at HMRClient.emit (http://127.0.0.1:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:42026:31)
+    at HMRClient._ws.onmessage (http://127.0.0.1:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:41841:18)
+[ 1946779ms] Error: UnableToResolveError Unable to resolve module ./ExploreScreen from D:\GithubSprintCore\sprint-turismo\src\screens\HomeScreen.tsx: 
+
+None of these files exist:
+  * src\screens\ExploreScreen(.web.ts|.ts|.web.tsx|.tsx|.web.mjs|.mjs|.web.js|.js|.web.jsx|.jsx|.web.json|.json|.web.cjs|.cjs|.web.scss|.scss|.web.sass|.sass|.web.css|.css)
+  * src\screens\ExploreScreen
+[0m [90m 16 |[39m [36mimport[39m { [33mBottomNavigation[39m[33m,[39m type [33mTabName[39m } [36mfrom[39m [32m"../shared/components/BottomNavigation"[39m[33m;[39m
+ [90m 17 |[39m [36mimport[39m { lightTheme } [36mfrom[39m [32m"../shared/theme/theme"[39m[33m;[39m
+[31m[1m>[22m[39m[90m 18 |[39m [36mimport[39m { [33mExploreScreen[39m } [36mfrom[39m [32m"./ExploreScreen"[39m[33m;[39m
+ [90m    |[39m                                [31m[1m^[22m[39m
+ [90m 19 |[39m [36mimport[39m { [33mRoutesScreen[39m } [36mfrom[39m [32m"./RoutesScreen"[39m[33m;[39m
+ [90m 20 |[39m [36mimport[39m { [33mOffersScreen[39m } [36mfrom[39m [32m"./OffersScreen"[39m[33m;[39m
+ [90m 21 |[39m [36mimport[39m { [33mProfileScreen[39m } [36mfrom[39m [32m"./ProfileScreen"[39m[33m;[39m[0m
+    at showCompileError (http://127.0.0.1:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:41775:19)
+    at HMRClient.<anonymous> (http://127.0.0.1:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:41695:13)
+    at HMRClient.emit (http://127.0.0.1:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:42026:31)
+    at HMRClient._ws.onmessage (http://127.0.0.1:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:41841:18)
+[ 1978283ms] Error: UnableToResolveError Unable to resolve module ./RoutesScreen from D:\GithubSprintCore\sprint-turismo\src\screens\HomeScreen.tsx: 
+
+None of these files exist:
+  * src\screens\RoutesScreen(.web.ts|.ts|.web.tsx|.tsx|.web.mjs|.mjs|.web.js|.js|.web.jsx|.jsx|.web.json|.json|.web.cjs|.cjs|.web.scss|.scss|.web.sass|.sass|.web.css|.css)
+  * src\screens\RoutesScreen
+[0m [90m 17 |[39m [36mimport[39m { lightTheme } [36mfrom[39m [32m"../shared/theme/theme"[39m[33m;[39m
+ [90m 18 |[39m [36mimport[39m { [33mExploreScreen[39m } [36mfrom[39m [32m"./ExploreScreen"[39m[33m;[39m
+[31m[1m>[22m[39m[90m 19 |[39m [36mimport[39m { [33mRoutesScreen[39m } [36mfrom[39m [32m"./RoutesScreen"[39m[33m;[39m
+ [90m    |[39m                               [31m[1m^[22m[39m
+ [90m 20 |[39m [36mimport[39m { [33mOffersScreen[39m } [36mfrom[39m [32m"./OffersScreen"[39m[33m;[39m
+ [90m 21 |[39m [36mimport[39m { [33mProfileScreen[39m } [36mfrom[39m [32m"./ProfileScreen"[39m[33m;[39m
+ [90m 22 |[39m[0m
+    at showCompileError (http://127.0.0.1:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:41775:19)
+    at HMRClient.<anonymous> (http://127.0.0.1:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:41695:13)
+    at HMRClient.emit (http://127.0.0.1:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:42026:31)
+    at HMRClient._ws.onmessage (http://127.0.0.1:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:41841:18)
+[ 1998025ms] Error: UnableToResolveError Unable to resolve module ./OffersScreen from D:\GithubSprintCore\sprint-turismo\src\screens\HomeScreen.tsx: 
+
+None of these files exist:
+  * src\screens\OffersScreen(.web.ts|.ts|.web.tsx|.tsx|.web.mjs|.mjs|.web.js|.js|.web.jsx|.jsx|.web.json|.json|.web.cjs|.cjs|.web.scss|.scss|.web.sass|.sass|.web.css|.css)
+  * src\screens\OffersScreen
+[0m [90m 18 |[39m [36mimport[39m { [33mExploreScreen[39m } [36mfrom[39m [32m"./ExploreScreen"[39m[33m;[39m
+ [90m 19 |[39m [36mimport[39m { [33mRoutesScreen[39m } [36mfrom[39m [32m"./RoutesScreen"[39m[33m;[39m
+[31m[1m>[22m[39m[90m 20 |[39m [36mimport[39m { [33mOffersScreen[39m } [36mfrom[39m [32m"./OffersScreen"[39m[33m;[39m
+ [90m    |[39m                               [31m[1m^[22m[39m
+ [90m 21 |[39m [36mimport[39m { [33mProfileScreen[39m } [36mfrom[39m [32m"./ProfileScreen"[39m[33m;[39m
+ [90m 22 |[39m
+ [90m 23 |[39m [36mexport[39m [36mfunction[39m [33mHomeScreen[39m() {[0m
+    at showCompileError (http://127.0.0.1:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:41775:19)
+    at HMRClient.<anonymous> (http://127.0.0.1:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:41695:13)
+    at HMRClient.emit (http://127.0.0.1:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:42026:31)
+    at HMRClient._ws.onmessage (http://127.0.0.1:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:41841:18)
+[ 1998247ms] Error: UnableToResolveError Unable to resolve module ./ProfileScreen from D:\GithubSprintCore\sprint-turismo\src\screens\HomeScreen.tsx: 
+
+None of these files exist:
+  * src\screens\ProfileScreen(.web.ts|.ts|.web.tsx|.tsx|.web.mjs|.mjs|.web.js|.js|.web.jsx|.jsx|.web.json|.json|.web.cjs|.cjs|.web.scss|.scss|.web.sass|.sass|.web.css|.css)
+  * src\screens\ProfileScreen
+[0m [90m 19 |[39m [36mimport[39m { [33mRoutesScreen[39m } [36mfrom[39m [32m"./RoutesScreen"[39m[33m;[39m
+ [90m 20 |[39m [36mimport[39m { [33mOffersScreen[39m } [36mfrom[39m [32m"./OffersScreen"[39m[33m;[39m
+[31m[1m>[22m[39m[90m 21 |[39m [36mimport[39m { [33mProfileScreen[39m } [36mfrom[39m [32m"./ProfileScreen"[39m[33m;[39m
+ [90m    |[39m                                [31m[1m^[22m[39m
+ [90m 22 |[39m
+ [90m 23 |[39m [36mexport[39m [36mfunction[39m [33mHomeScreen[39m() {
+ [90m 24 |[39m   [36mconst[39m [tab[33m,[39m setTab] [33m=[39m useState[33m<[39m[33mTabName[39m[33m>[39m([32m"Inicio"[39m)[33m;[39m[0m
+    at showCompileError (http://127.0.0.1:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:41775:19)
+    at HMRClient.<anonymous> (http://127.0.0.1:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:41695:13)
+    at HMRClient.emit (http://127.0.0.1:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:42026:31)
+    at HMRClient._ws.onmessage (http://127.0.0.1:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:41841:18)
+[ 3835381ms] [WARNING] Disconnected from Metro (1006)
+To reconnect:
+- Ensure that Metro is running and available on the same network
+- Reload this app (will trigger further help if Metro cannot be connected to) @ http://127.0.0.1:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=src%2Fapp&unstable_transformProfile=hermes-stable:96029

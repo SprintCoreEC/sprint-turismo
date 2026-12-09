@@ -15,7 +15,8 @@ MVP móvil de turismo inteligente para descubrir destinos, crear rutas personali
 ## Desarrollo
 
 1. Instala dependencias con `npm install`.
-2. Ejecuta `npm start` para iniciar Expo.
-3. Usa `npm run validate` antes de entregar cambios.
+2. Ejecuta `npm run dev` para abrir Expo Web o `npm start` para elegir plataforma.
+3. Define `EXPO_PUBLIC_GOOGLE_MAPS_API_KEY` en `.env` para mapas interactivos nativos y web. Sin clave, se muestra un esquema de ruta y el enlace a Google Maps.
+4. Usa `npm run validate` antes de entregar cambios.
 
 La aplicación arranca sin backend. Supabase se activa únicamente cuando existen `EXPO_PUBLIC_SUPABASE_URL` y `EXPO_PUBLIC_SUPABASE_ANON_KEY`.

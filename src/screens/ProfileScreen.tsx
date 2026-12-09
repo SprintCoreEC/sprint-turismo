@@ -1,76 +1,126 @@
-import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
+import { PageHeader } from "../shared/components/PageHeader";
 import { lightTheme } from "../shared/theme/theme";
+
+const profileSections: Array<{
+  label: string;
+  detail: string;
+  icon: keyof typeof Ionicons.glyphMap;
+}> = [
+  { label: "Lugares guardados", detail: "6 destinos", icon: "bookmark-outline" },
+  { label: "Mis rutas", detail: "3 recorridos", icon: "map-outline" },
+  { label: "Promociones reclamadas", detail: "2 cupones activos", icon: "ticket-outline" },
+  { label: "Historial", detail: "8 lugares visitados", icon: "time-outline" },
+];
 
 export function ProfileScreen() {
   return (
     <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.content}>
-      <View style={styles.profileHeader}>
-        <View style={styles.avatar}><Text style={styles.avatarText}>MO</Text></View>
-        <View>
-          <Text style={styles.name}>Marco Ortiz</Text>
-          <Text style={styles.location}>Explorador local · Quito</Text>
+      <PageHeader title="Tu perfil" subtitle="Guarda tus lugares y preferencias." />
+
+      <View style={styles.identity}>
+        <View style={styles.avatar}><Text style={styles.avatarText}>VT</Text></View>
+        <View style={styles.identityCopy}>
+          <Text style={styles.name}>Viajero VITMAP</Text>
+          <Text style={styles.location}>Quito · perfil de demostración</Text>
         </View>
+        <Ionicons name="person-circle-outline" size={22} color={lightTheme.colors.muted} />
+      </View>
+
+      <View style={styles.notice}>
+        <Ionicons name="information-circle-outline" size={16} color={lightTheme.colors.primary} />
+        <Text style={styles.noticeText}>Los datos de actividad son ejemplos y no se guardan en una cuenta.</Text>
       </View>
 
       <View style={styles.stats}>
-        <View style={styles.stat}><Text style={styles.statValue}>8</Text><Text style={styles.statLabel}>visitados</Text></View>
-        <View style={styles.stat}><Text style={styles.statValue}>3</Text><Text style={styles.statLabel}>rutas</Text></View>
-        <View style={styles.stat}><Text style={styles.statValue}>5</Text><Text style={styles.statLabel}>cupones</Text></View>
+        <View style={styles.stat}>
+          <Text style={styles.statValue}>8</Text>
+          <Text style={styles.statLabel}>visitados</Text>
+        </View>
+        <View style={styles.divider} />
+        <View style={styles.stat}>
+          <Text style={styles.statValue}>3</Text>
+          <Text style={styles.statLabel}>rutas</Text>
+        </View>
+        <View style={styles.divider} />
+        <View style={styles.stat}>
+          <Text style={styles.statValue}>5</Text>
+          <Text style={styles.statLabel}>cupones</Text>
+        </View>
       </View>
 
-      <Text style={styles.sectionTitle}>Mis preferencias</Text>
+      <View style={styles.sectionHeading}>
+        <Text style={styles.sectionTitle}>Tus intereses</Text>
+        <Text style={styles.sectionHint}>DEMO</Text>
+      </View>
       <View style={styles.tags}>
         {["Naturaleza", "Cultura", "Gastronomía", "Bajo presupuesto"].map((tag) => (
           <View key={tag} style={styles.tag}><Text style={styles.tagText}>{tag}</Text></View>
         ))}
       </View>
 
-      {[
-        ["Lugares guardados", "6 destinos"],
-        ["Mis rutas", "3 recorridos"],
-        ["Promociones reclamadas", "2 cupones activos"],
-        ["Historial", "8 lugares visitados"],
-      ].map((item) => (
-        <Pressable key={item[0]} style={styles.row}>
-          <View>
-            <Text style={styles.rowTitle}>{item[0]}</Text>
-            <Text style={styles.rowMeta}>{item[1]}</Text>
+      <Text style={styles.sectionTitle}>Tu actividad</Text>
+      <View style={styles.activity}>
+        {profileSections.map((item, index) => (
+          <View key={item.label} style={[styles.row, index === profileSections.length - 1 && styles.lastRow]}>
+            <View style={styles.rowIcon}>
+              <Ionicons name={item.icon} size={19} color={lightTheme.colors.primary} />
+            </View>
+            <View style={styles.rowCopy}>
+              <Text style={styles.rowTitle}>{item.label}</Text>
+              <Text style={styles.rowMeta}>{item.detail}</Text>
+            </View>
+            <Text style={styles.soon}>Demo</Text>
           </View>
-          <Text style={styles.rowAction}>Abrir</Text>
-        </Pressable>
-      ))}
+        ))}
+      </View>
 
       <View style={styles.businessCard}>
-        <Text style={styles.businessTitle}>¿Tienes un negocio turístico?</Text>
-        <Text style={styles.businessText}>Publica experiencias y promociones en VITMAP.</Text>
-        <Pressable style={styles.businessAction}><Text style={styles.businessActionText}>Solicitar panel</Text></Pressable>
+        <View style={styles.businessIcon}>
+          <Ionicons name="storefront-outline" size={21} color="white" />
+        </View>
+        <View style={styles.businessCopy}>
+          <Text style={styles.businessTitle}>¿Tienes un negocio turístico?</Text>
+          <Text style={styles.businessText}>El panel para establecimientos estará disponible próximamente.</Text>
+        </View>
       </View>
     </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  content: { padding: 20, paddingBottom: 30, gap: 14 },
-  profileHeader: { flexDirection: "row", alignItems: "center", gap: 14 },
-  avatar: { width: 62, height: 62, borderRadius: 31, backgroundColor: lightTheme.colors.secondary, borderWidth: 2, borderColor: lightTheme.colors.green, alignItems: "center", justifyContent: "center" },
-  avatarText: { color: lightTheme.colors.green, fontSize: 18, fontWeight: "900" },
-  name: { color: lightTheme.colors.text, fontSize: 21, fontWeight: "800" },
-  location: { color: lightTheme.colors.muted, marginTop: 4 },
-  stats: { height: 82, borderRadius: 14, backgroundColor: lightTheme.colors.ink, flexDirection: "row", alignItems: "center" },
-  stat: { flex: 1, alignItems: "center", borderRightWidth: 1, borderRightColor: "rgba(255,255,255,.15)" },
-  statValue: { color: "white", fontSize: 21, fontWeight: "900" },
-  statLabel: { color: "#CBD4CE", fontSize: 11, marginTop: 3 },
-  sectionTitle: { color: lightTheme.colors.text, fontSize: 20, fontWeight: "800", marginTop: 4 },
+  content: { width: "100%", alignSelf: "center", maxWidth: 860, padding: 20, paddingBottom: 30, gap: 16 },
+  identity: { minHeight: 74, flexDirection: "row", alignItems: "center", gap: 12 },
+  avatar: { width: 52, height: 52, borderRadius: 26, backgroundColor: lightTheme.colors.secondary, alignItems: "center", justifyContent: "center" },
+  avatarText: { color: lightTheme.colors.primary, fontSize: 15, fontWeight: "800" },
+  identityCopy: { flex: 1, gap: 3 },
+  name: { color: lightTheme.colors.text, fontSize: 17, fontWeight: "700" },
+  location: { color: lightTheme.colors.muted, fontSize: 12 },
+  notice: { minHeight: 42, borderRadius: 9, backgroundColor: lightTheme.colors.secondary, paddingHorizontal: 11, flexDirection: "row", alignItems: "center", gap: 7 },
+  noticeText: { flex: 1, color: lightTheme.colors.green, fontSize: 11, lineHeight: 16 },
+  stats: { minHeight: 76, borderRadius: 12, backgroundColor: lightTheme.colors.ink, flexDirection: "row", alignItems: "center", paddingVertical: 10 },
+  stat: { flex: 1, alignItems: "center", gap: 3 },
+  statValue: { color: "white", fontSize: 19, fontWeight: "800", fontVariant: ["tabular-nums"] },
+  statLabel: { color: "#D8E3DB", fontSize: 11 },
+  divider: { width: 1, height: 32, backgroundColor: "rgba(255,255,255,0.18)" },
+  sectionHeading: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
+  sectionTitle: { color: lightTheme.colors.text, fontSize: 18, fontWeight: "700" },
+  sectionHint: { color: lightTheme.colors.muted, fontSize: 9, fontWeight: "700", letterSpacing: 0.5 },
   tags: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
-  tag: { height: 36, borderRadius: 18, backgroundColor: lightTheme.colors.secondary, justifyContent: "center", paddingHorizontal: 12 },
-  tagText: { color: lightTheme.colors.green, fontSize: 12, fontWeight: "800" },
-  row: { minHeight: 68, borderRadius: 12, borderWidth: 1, borderColor: lightTheme.colors.border, backgroundColor: "white", flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: 14 },
-  rowTitle: { color: lightTheme.colors.text, fontSize: 15, fontWeight: "800" },
-  rowMeta: { color: lightTheme.colors.muted, fontSize: 12, marginTop: 4 },
-  rowAction: { color: lightTheme.colors.primary, fontSize: 12, fontWeight: "900" },
-  businessCard: { marginTop: 4, borderRadius: 14, backgroundColor: lightTheme.colors.accent, padding: 16 },
-  businessTitle: { color: lightTheme.colors.ink, fontSize: 17, fontWeight: "900" },
-  businessText: { color: lightTheme.colors.ink, fontSize: 13, marginTop: 5 },
-  businessAction: { alignSelf: "flex-start", height: 40, borderRadius: 10, backgroundColor: lightTheme.colors.ink, paddingHorizontal: 14, justifyContent: "center", marginTop: 12 },
-  businessActionText: { color: "white", fontSize: 13, fontWeight: "900" },
+  tag: { minHeight: 34, borderRadius: 9, backgroundColor: lightTheme.colors.secondary, justifyContent: "center", paddingHorizontal: 11 },
+  tagText: { color: lightTheme.colors.green, fontSize: 11, fontWeight: "600" },
+  activity: { borderRadius: 12, borderWidth: 1, borderColor: lightTheme.colors.border, backgroundColor: lightTheme.colors.surface, paddingHorizontal: 12 },
+  row: { minHeight: 68, flexDirection: "row", alignItems: "center", gap: 11, borderBottomWidth: 1, borderBottomColor: lightTheme.colors.border },
+  lastRow: { borderBottomWidth: 0 },
+  rowIcon: { width: 34, height: 34, borderRadius: 9, backgroundColor: lightTheme.colors.secondary, alignItems: "center", justifyContent: "center" },
+  rowCopy: { flex: 1, gap: 3 },
+  rowTitle: { color: lightTheme.colors.text, fontSize: 13, fontWeight: "700" },
+  rowMeta: { color: lightTheme.colors.muted, fontSize: 11 },
+  soon: { color: lightTheme.colors.muted, fontSize: 10, fontWeight: "600" },
+  businessCard: { minHeight: 84, borderRadius: 12, backgroundColor: lightTheme.colors.ink, padding: 14, flexDirection: "row", alignItems: "center", gap: 12 },
+  businessIcon: { width: 40, height: 40, borderRadius: 10, backgroundColor: "rgba(255,255,255,0.12)", alignItems: "center", justifyContent: "center" },
+  businessCopy: { flex: 1, gap: 4 },
+  businessTitle: { color: "white", fontSize: 14, fontWeight: "700" },
+  businessText: { color: "#D8E3DB", fontSize: 11, lineHeight: 16 },
 });

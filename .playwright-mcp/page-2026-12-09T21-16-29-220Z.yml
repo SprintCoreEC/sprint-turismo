@@ -1,0 +1,54 @@
+- generic [ref=e10]:
+  - generic [ref=e12]:
+    - generic [ref=e13]:
+      - generic [ref=e14]:
+        - generic [ref=e15]: VITMAP · QUITO
+        - generic [ref=e16]: Buenos días
+        - generic [ref=e17]: ¿Qué quieres descubrir?
+      - generic "Abrir perfil" [ref=e18] [cursor=pointer]: MO
+    - generic [ref=e20] [cursor=pointer]:
+      - generic [ref=e21]: 3 h
+      - generic [ref=e23]:
+        - generic [ref=e24]: Ruta inteligente
+        - generic [ref=e25]: Arma tu tarde con $30
+      - generic [ref=e26]: Crear
+    - generic [ref=e27]:
+      - generic [ref=e28]: Cerca de ti
+      - generic [ref=e29] [cursor=pointer]: Ver todo
+    - generic [ref=e32]:
+      - generic [ref=e33] [cursor=pointer]:
+        - generic [ref=e36]:
+          - generic [ref=e37]:
+            - generic [ref=e38]: Cultura
+            - generic [ref=e39]: ★ 4.8
+          - generic [ref=e40]: Museo de Sitio Quitsato
+          - generic [ref=e41]: 18 km · 1 h 30 min
+        - generic [ref=e42]: DEMO
+      - generic [ref=e44] [cursor=pointer]:
+        - generic [ref=e47]:
+          - generic [ref=e48]:
+            - generic [ref=e49]: Entretenimiento
+            - generic [ref=e50]: ★ 4.7
+          - generic [ref=e51]: Mitad del Mundo
+          - generic [ref=e52]: 14 km · 2 h
+        - generic [ref=e53]: DEMO
+      - generic [ref=e55] [cursor=pointer]:
+        - generic [ref=e58]:
+          - generic [ref=e59]:
+            - generic [ref=e60]: Naturaleza
+            - generic [ref=e61]: ★ 4.9
+          - generic [ref=e62]: Reserva Geobotánica Pululahua
+          - generic [ref=e63]: 21 km · 3 h
+        - generic [ref=e64]: DEMO
+    - generic [ref=e66]: Tu próxima ruta
+    - generic [ref=e74] [cursor=pointer]:
+      - generic [ref=e75]: Cultura y sabores
+      - generic [ref=e76]: 3 lugares · 4 h · $24 aprox.
+      - generic [ref=e77]: Abrir ruta
+  - generic [ref=e78]:
+    - tab "Inicio, pestaña activa" [ref=e79] [cursor=pointer]:
+      - generic [ref=e81]: Inicio
+    - tab "Explorar" [ref=e82] [cursor=pointer]
+    - tab "Rutas" [ref=e85] [cursor=pointer]
+    - tab "Ofertas" [ref=e88] [cursor=pointer]
+    - tab "Perfil" [ref=e91] [cursor=pointer]

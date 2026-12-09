@@ -2,6 +2,7 @@ const app = require("./app.json");
 
 const iosGoogleServicesFile = process.env.GOOGLE_SERVICES_IOS;
 const androidGoogleServicesFile = process.env.GOOGLE_SERVICES_ANDROID;
+const googleMapsApiKey = process.env.EXPO_PUBLIC_GOOGLE_MAPS_API_KEY;
 
 module.exports = () => ({
   ...app.expo,
@@ -11,6 +12,9 @@ module.exports = () => ({
     ...(iosGoogleServicesFile
       ? { googleServicesFile: iosGoogleServicesFile }
       : {}),
+    ...(googleMapsApiKey
+      ? { config: { ...(app.expo.ios?.config || {}), googleMapsApiKey } }
+      : {}),
   },
 
   android: {
@@ -18,10 +22,14 @@ module.exports = () => ({
     ...(androidGoogleServicesFile
       ? { googleServicesFile: androidGoogleServicesFile }
       : {}),
+    ...(googleMapsApiKey
+      ? { config: { ...(app.expo.android?.config || {}), googleMaps: { apiKey: googleMapsApiKey } } }
+      : {}),
   },
 
   plugins: [
     ...app.expo.plugins,
+    ["expo-location", { locationWhenInUsePermission: "VITMAP usa tu ubicación para mostrar destinos cercanos y crear rutas turísticas." }],
     // Expo executes file mods in reverse registration order. These adjustments
     // must run after the official plugin, including on a fresh prebuild.
     "./plugins/withSentryAndroidOrder",

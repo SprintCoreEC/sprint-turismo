@@ -11,6 +11,9 @@ export type Place = {
   price: number;
   duration: string;
   description: string;
+  latitude: number;
+  longitude: number;
+  hours: string;
   featured?: boolean;
   demo?: boolean;
 };
@@ -38,6 +41,9 @@ export const categories: Array<{ name: Category; short: string }> = [
 export const places: Place[] = [
   {
     id: "quitsato",
+    latitude: -0.0021,
+    longitude: -78.4558,
+    hours: "Mar–Dom · 09:00–17:00",
     name: "Museo de Sitio Quitsato",
     location: "Calacalí, Pichincha",
     category: "Cultura",
@@ -52,6 +58,9 @@ export const places: Place[] = [
   },
   {
     id: "mitad-mundo",
+    latitude: -0.0022,
+    longitude: -78.4559,
+    hours: "Lun–Dom · 09:00–17:00",
     name: "Mitad del Mundo",
     location: "San Antonio de Pichincha",
     category: "Entretenimiento",
@@ -66,6 +75,9 @@ export const places: Place[] = [
   },
   {
     id: "pululahua",
+    latitude: 0.0302,
+    longitude: -78.5004,
+    hours: "Lun–Dom · 08:00–17:00",
     name: "Reserva Geobotánica Pululahua",
     location: "Quito Rural",
     category: "Naturaleza",
@@ -80,6 +92,9 @@ export const places: Place[] = [
   },
   {
     id: "nono",
+    latitude: -0.0715,
+    longitude: -78.5738,
+    hours: "Lun–Dom · 07:00–16:00",
     name: "Sendero de Nono",
     location: "Nono, Pichincha",
     category: "Aventura",
@@ -93,6 +108,9 @@ export const places: Place[] = [
   },
   {
     id: "mindo",
+    latitude: -0.0544,
+    longitude: -78.7784,
+    hours: "Lun–Dom · 09:00–16:30",
     name: "Jardín de Mariposas",
     location: "Mindo, Pichincha",
     category: "Naturaleza",
@@ -106,6 +124,9 @@ export const places: Place[] = [
   },
   {
     id: "mercado",
+    latitude: -0.0009,
+    longitude: -78.5149,
+    hours: "Sáb–Dom · 07:00–15:00",
     name: "Mercado El Arenal",
     location: "Calacalí",
     category: "Gastronomía",
