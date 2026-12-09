@@ -1,0 +1,100 @@
+{
+  "expo": {
+    "name": "NyxSocial",
+    "slug": "pragga",
+    "scheme": "nyxsocial",
+    "version": "1.0.13",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
+    "assetBundlePatterns": ["**/*"],
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "enabled": true,
+      "url": "https://u.expo.dev/6a5dc688-973c-4220-befe-3f4ee47d6049",
+      "checkAutomatically": "ON_LOAD",
+      "fallbackToCacheTimeout": 0
+    },
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#1B1B1B",
+      "imageWidth": 220
+    },
+    "ios": {
+      "bundleIdentifier": "com.sprintcoreec.pragga",
+      "supportsTablet": false,
+      "infoPlist": {
+        "UIViewControllerBasedStatusBarAppearance": true,
+        "CFBundleDevelopmentRegion": "es",
+        "CFBundleLocalizations": ["es"],
+        "NSCameraUsageDescription": "Nyx Social usa la cámara para tomar tu foto durante el registro, actualizar tu perfil, compartir contenido y escanear códigos QR.",
+        "NSPhotoLibraryUsageDescription": "Nyx Social usa tus fotos para seleccionar imágenes para tu perfil y compartir contenido en la app.",
+        "NSLocationWhenInUseUsageDescription": "Nyx Social puede acceder a tu ubicación mientras utilizas la aplicación para habilitar funciones específicas que requieran información de ubicación en el dispositivo.",
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "com.sprintcoreec.pragga",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#1B1B1B"
+      },
+      "edgeToEdgeEnabled": false,
+      "softwareKeyboardLayoutMode": "resize",
+      "predictiveBackGestureEnabled": false,
+      "allowBackup": false,
+      "permissions": ["android.permission.RECORD_AUDIO"]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-splash-screen",
+      [
+        "expo-localization",
+        {
+          "supportedLocales": {
+            "ios": ["es"],
+            "android": ["es"]
+          }
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/notification-icon.png",
+          "color": "#0D0D0D",
+          "defaultChannel": "default"
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "ios": {
+            "deploymentTarget": "15.5",
+            "buildReactNativeFromSource": true
+          }
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Nyx Social usa tus fotos para seleccionar imágenes para tu perfil y compartir contenido en la app.",
+          "cameraPermission": "Nyx Social usa la cámara para tomar tu foto durante el registro, actualizar tu perfil, compartir contenido y escanear códigos QR."
+        }
+      ],
+      "expo-document-picker"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "6a5dc688-973c-4220-befe-3f4ee47d6049"
+      }
+    },
+    "owner": "sprintcore"
+  }
+}

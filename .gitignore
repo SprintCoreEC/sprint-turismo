@@ -1,0 +1,91 @@
+# Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files
+
+# =========================
+# Dependencies
+# =========================
+node_modules/
+.npm-cache/
+.gradle-sentry/
+.sentry-native-check-*/
+.sentry-audit-npm-*/
+.sentry-ios-check-*/
+
+# =========================
+# Expo
+# =========================
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+
+# =========================
+# Native / Android / iOS
+# =========================
+.kotlin/
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+
+# Generated native folders (managed by Expo / prebuild)
+ios/
+android/
+
+# =========================
+# Metro / React Native
+# =========================
+.metro-health-check*
+
+# =========================
+# Debug logs
+# =========================
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+
+# =========================
+# OS files
+# =========================
+.DS_Store
+*.pem
+
+# =========================
+# Environment files
+# =========================
+.env
+.env.*
+!.env.example
+
+# =========================
+# TypeScript
+# =========================
+*.tsbuildinfo
+sentry.options.json
+.sentryclirc
+.env.sentry-build-plugin
+
+# =========================
+# Optional / examples
+# =========================
+app-example/
+
+# =========================
+# Keys and sensitive files
+# =========================
+keys/
+keys/*.json
+service-account*.json
+firebase-adminsdk-*.json
+
+# Firebase / Google / Apple configs (if used)
+google-services.json
+GoogleService-Info.plist
+
+# =========================
+# IMPORTANT
+# =========================
+# DO NOT ignore *.json globally
+# package.json, app.json, eas.json, tsconfig.json
+# are REQUIRED for EAS builds

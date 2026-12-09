@@ -1,0 +1,41 @@
+{
+  "cli": {
+    "version": ">= 16.28.0",
+    "appVersionSource": "remote"
+  },
+  "build": {
+    "development": {
+      "environment": "development",
+      "channel": "development",
+      "env": {
+        "EXPO_PUBLIC_SENTRY_ENVIRONMENT": "development",
+        "SENTRY_ENVIRONMENT": "development"
+      },
+      "developmentClient": true,
+      "distribution": "internal"
+    },
+    "preview": {
+      "environment": "preview",
+      "channel": "preview",
+      "env": {
+        "EXPO_PUBLIC_SENTRY_ENVIRONMENT": "staging",
+        "SENTRY_ENVIRONMENT": "staging"
+      },
+      "distribution": "internal"
+    },
+    "production": {
+      "environment": "production",
+      "channel": "production",
+      "env": {
+        "EXPO_PUBLIC_SENTRY_ENVIRONMENT": "production",
+        "SENTRY_ENVIRONMENT": "production",
+        "SENTRY_ORG": "sprintcore-sas",
+        "SENTRY_PROJECT": "nyxsocial-mobile"
+      },
+      "autoIncrement": true
+    }
+  },
+  "submit": {
+    "production": {}
+  }
+}
