@@ -1,12 +1,12 @@
 {
   "expo": {
-    "name": "NyxSocial",
-    "slug": "pragga",
-    "scheme": "nyxsocial",
+    "name": "VITMAP EC",
+    "slug": "vitmap-ec",
+    "scheme": "vitmap",
     "version": "1.0.13",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "dark",
+    "userInterfaceStyle": "light",
     "newArchEnabled": true,
     "assetBundlePatterns": ["**/*"],
     "runtimeVersion": {
@@ -25,20 +25,20 @@
       "imageWidth": 220
     },
     "ios": {
-      "bundleIdentifier": "com.sprintcoreec.pragga",
+      "bundleIdentifier": "com.sprintcoreec.vitmapec",
       "supportsTablet": false,
       "infoPlist": {
         "UIViewControllerBasedStatusBarAppearance": true,
         "CFBundleDevelopmentRegion": "es",
         "CFBundleLocalizations": ["es"],
-        "NSCameraUsageDescription": "Nyx Social usa la cámara para tomar tu foto durante el registro, actualizar tu perfil, compartir contenido y escanear códigos QR.",
-        "NSPhotoLibraryUsageDescription": "Nyx Social usa tus fotos para seleccionar imágenes para tu perfil y compartir contenido en la app.",
-        "NSLocationWhenInUseUsageDescription": "Nyx Social puede acceder a tu ubicación mientras utilizas la aplicación para habilitar funciones específicas que requieran información de ubicación en el dispositivo.",
+        "NSCameraUsageDescription": "VITMAP EC usa la cámara para validar cupones, actualizar el perfil y escanear códigos QR.",
+        "NSPhotoLibraryUsageDescription": "VITMAP EC usa tus fotos para actualizar el perfil y publicar fotografías de establecimientos.",
+        "NSLocationWhenInUseUsageDescription": "VITMAP EC usa tu ubicación para recomendar destinos cercanos y generar rutas personalizadas.",
         "ITSAppUsesNonExemptEncryption": false
       }
     },
     "android": {
-      "package": "com.sprintcoreec.pragga",
+      "package": "com.sprintcoreec.vitmapec",
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#1B1B1B"
@@ -84,8 +84,8 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "Nyx Social usa tus fotos para seleccionar imágenes para tu perfil y compartir contenido en la app.",
-          "cameraPermission": "Nyx Social usa la cámara para tomar tu foto durante el registro, actualizar tu perfil, compartir contenido y escanear códigos QR."
+          "photosPermission": "VITMAP EC usa tus fotos para actualizar el perfil y publicar fotografías de establecimientos.",
+          "cameraPermission": "VITMAP EC usa la cámara para validar cupones, actualizar el perfil y escanear códigos QR."
         }
       ],
       "expo-document-picker"
