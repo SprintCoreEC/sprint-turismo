@@ -1,0 +1,10 @@
+import { useCallback, useEffect, useRef, useState } from "react";
+export type Page<T> = { data: T[]; page: number; hasNextPage: boolean; total?: number };
+export function usePaginatedList<T>(fetchPage: (page: number) => Promise<Page<T>>, options: { key?: string; auto?: boolean; getId?: (item: T) => string } = {}) {
+  const { key = "", auto = true, getId = (item: T) => String((item as { id?: string }).id) } = options;
+  const [items, setItems] = useState<T[]>([]); const [loading, setLoading] = useState(false); const [loadingMore, setLoadingMore] = useState(false); const [refreshing, setRefreshing] = useState(false); const [error, setError] = useState<string | null>(null); const [hasNextPage, setHasNextPage] = useState(false);
+  const page = useRef(0); const busy = useRef(false); const generation = useRef(0);
+  const load = useCallback(async (reset: boolean, refresh = false) => { if (busy.current || (!reset && !hasNextPage)) return; busy.current = true; const version = reset ? ++generation.current : generation.current; const target = reset ? 1 : page.current + 1; setError(null); reset ? refresh ? setRefreshing(true) : setLoading(true) : setLoadingMore(true); try { const result = await fetchPage(target); if (version !== generation.current) return; page.current = result.page; setHasNextPage(result.hasNextPage); setItems((old) => { const values = reset ? result.data : [...old, ...result.data]; return [...new Map(values.map((item) => [getId(item), item])).values()]; }); } catch (cause) { if (version === generation.current) setError(cause instanceof Error ? cause.message : "No se pudo cargar la lista."); } finally { if (version === generation.current) { busy.current = false; setLoading(false); setLoadingMore(false); setRefreshing(false); } } }, [fetchPage, getId, hasNextPage]);
+  useEffect(() => { page.current = 0; setItems([]); setHasNextPage(false); if (auto) void load(true); }, [key]);
+  return { items, setItems, loading, loadingMore, refreshing, error, hasNextPage, reload: () => load(true), refresh: () => load(true, true), loadMore: () => load(false), retry: () => load(page.current === 0) };
+}
