@@ -22,15 +22,17 @@ export function TextInputField({ label, error, ...props }: Props) {
   );
 }
 const styles = StyleSheet.create({
-  container: { gap: 6 },
-  label: { color: lightTheme.colors.text, fontWeight: "600" },
+  container: { gap: 8 },
+  label: { color: lightTheme.colors.text, fontWeight: "800", fontSize: 13 },
   input: {
     borderWidth: 1,
     borderColor: lightTheme.colors.border,
-    borderRadius: lightTheme.radius.md,
-    minHeight: 48,
-    paddingHorizontal: 12,
+    borderRadius: lightTheme.radius.lg,
+    minHeight: 52,
+    paddingHorizontal: 16,
     color: lightTheme.colors.text,
+    backgroundColor: lightTheme.colors.surface,
+    fontSize: 15,
   },
   error: { borderColor: lightTheme.colors.danger },
   errorText: { color: lightTheme.colors.danger },

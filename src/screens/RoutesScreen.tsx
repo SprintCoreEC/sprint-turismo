@@ -131,7 +131,7 @@ export function RoutesScreen() {
 
       <View style={styles.itineraryHeading}>
         <Text style={styles.sectionTitle}>Paradas de tu ruta</Text>
-        <Text style={styles.demoLabel}>DATOS DEMO</Text>
+        <Text style={styles.demoLabel}>PLAN PERSONALIZADO</Text>
       </View>
       {route.map((place, index) => (
         <View key={place.id} style={styles.stopRow}>
@@ -164,21 +164,21 @@ export function RoutesScreen() {
 }
 
 const styles = StyleSheet.create({
-  content: { width: "100%", alignSelf: "center", maxWidth: 1120, padding: 20, paddingBottom: 34, gap: 16 },
-  contentWide: { paddingHorizontal: 32, paddingTop: 26, gap: 18 },
-  assistant: { borderRadius: 14, borderWidth: 1, borderColor: lightTheme.colors.border, backgroundColor: lightTheme.colors.surface, padding: 16, gap: 12 },
-  promptTitle: { color: lightTheme.colors.text, fontSize: 17, fontWeight: "700" },
+  content: { width: "100%", alignSelf: "center", maxWidth: 1120, padding: 20, paddingBottom: 38, gap: 20 },
+  contentWide: { paddingHorizontal: 32, paddingTop: 30, gap: 22 },
+  assistant: { borderRadius: 22, borderWidth: 1, borderColor: lightTheme.colors.border, backgroundColor: lightTheme.colors.surface, padding: 20, gap: 14, shadowColor: lightTheme.colors.ink, shadowOpacity: 0.06, shadowRadius: 16, shadowOffset: { width: 0, height: 7 }, elevation: 2 },
+  promptTitle: { color: lightTheme.colors.text, fontSize: 19, fontWeight: "800" },
   promptCopy: { color: lightTheme.colors.muted, fontSize: 13, lineHeight: 19, marginTop: -7 },
   inputs: { flexDirection: "row", gap: 10 },
   field: { flex: 1, gap: 5 },
   fieldLabel: { color: lightTheme.colors.muted, fontSize: 11, fontWeight: "600" },
-  input: { height: 46, borderRadius: 10, borderWidth: 1, borderColor: lightTheme.colors.border, paddingHorizontal: 13, backgroundColor: lightTheme.colors.background, color: lightTheme.colors.text, fontSize: 16, fontWeight: "700" },
+  input: { height: 52, borderRadius: 16, borderWidth: 1, borderColor: lightTheme.colors.border, paddingHorizontal: 16, backgroundColor: lightTheme.colors.background, color: lightTheme.colors.text, fontSize: 16, fontWeight: "700" },
   chips: { gap: 8, paddingVertical: 1 },
-  chip: { minHeight: 44, borderRadius: 9, borderWidth: 1, borderColor: lightTheme.colors.border, paddingHorizontal: 11, justifyContent: "center" },
+  chip: { minHeight: 42, borderRadius: 21, borderWidth: 1, borderColor: lightTheme.colors.border, paddingHorizontal: 16, justifyContent: "center" },
   chipActive: { backgroundColor: lightTheme.colors.ink, borderColor: lightTheme.colors.ink },
   chipText: { color: lightTheme.colors.text, fontSize: 11, fontWeight: "600" },
   chipTextActive: { color: "white" },
-  summary: { minHeight: 70, borderRadius: 12, borderWidth: 1, borderColor: lightTheme.colors.border, backgroundColor: lightTheme.colors.surface, flexDirection: "row", alignItems: "center" },
+  summary: { minHeight: 82, borderRadius: 20, borderWidth: 1, borderColor: lightTheme.colors.border, backgroundColor: lightTheme.colors.surface, flexDirection: "row", alignItems: "center" },
   metric: { flex: 1, minHeight: 44, alignItems: "center", justifyContent: "center", borderRightWidth: 1, borderRightColor: lightTheme.colors.border },
   metricLast: { borderRightWidth: 0 },
   metricValue: { color: lightTheme.colors.text, fontSize: 16, fontWeight: "800", fontVariant: ["tabular-nums"] },
@@ -191,13 +191,13 @@ const styles = StyleSheet.create({
   timelineDot: { width: 24, height: 24, borderRadius: 12, alignItems: "center", justifyContent: "center", backgroundColor: lightTheme.colors.primary, marginTop: 12 },
   timelineNumber: { color: "white", fontSize: 10, fontWeight: "800" },
   timelineLine: { width: 2, flex: 1, backgroundColor: lightTheme.colors.border, marginTop: 4 },
-  stopCard: { flex: 1, minHeight: 84, borderRadius: 12, borderWidth: 1, borderColor: lightTheme.colors.border, backgroundColor: lightTheme.colors.surface, padding: 12, justifyContent: "center" },
+  stopCard: { flex: 1, minHeight: 92, borderRadius: 18, borderWidth: 1, borderColor: lightTheme.colors.border, backgroundColor: lightTheme.colors.surface, padding: 16, justifyContent: "center", shadowColor: lightTheme.colors.ink, shadowOpacity: 0.04, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 1 },
   time: { color: lightTheme.colors.primary, fontSize: 10, fontWeight: "700" },
   stopName: { color: lightTheme.colors.text, fontSize: 15, fontWeight: "700", marginTop: 4 },
   stopMeta: { color: lightTheme.colors.muted, fontSize: 11, marginTop: 5 },
   disclaimer: { borderRadius: 10, backgroundColor: lightTheme.colors.secondary, padding: 12 },
   disclaimerText: { color: lightTheme.colors.green, fontSize: 12, lineHeight: 17 },
-  generate: { minHeight: 48, borderRadius: 10, backgroundColor: lightTheme.colors.primary, alignItems: "center", justifyContent: "center" },
+  generate: { minHeight: 54, borderRadius: 18, backgroundColor: lightTheme.colors.primary, alignItems: "center", justifyContent: "center" },
   generatePressed: { opacity: 0.84 },
   generateText: { color: "white", fontSize: 14, fontWeight: "700" },
   empty: { minHeight: 180, borderRadius: 14, padding: 20, alignItems: "center", justifyContent: "center", backgroundColor: lightTheme.colors.secondary },

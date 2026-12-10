@@ -49,11 +49,11 @@ export function SmartRouteMap({ places }: { places: Place[] }) {
 }
 
 const styles = StyleSheet.create({
-  container: { height: 280, borderRadius: 14, overflow: "hidden", borderWidth: 1, borderColor: lightTheme.colors.border, backgroundColor: lightTheme.colors.map },
+  container: { height: 320, borderRadius: 22, overflow: "hidden", borderWidth: 1, borderColor: lightTheme.colors.border, backgroundColor: lightTheme.colors.map, shadowColor: lightTheme.colors.ink, shadowOpacity: 0.08, shadowRadius: 18, shadowOffset: { width: 0, height: 8 }, elevation: 3 },
   message: { ...StyleSheet.absoluteFillObject, alignItems: "center", justifyContent: "center", gap: 8, backgroundColor: "rgba(244,247,244,.92)" },
   messageText: { color: lightTheme.colors.text, fontWeight: "700" },
   notice: { position: "absolute", top: 10, left: 10, right: 10, borderRadius: 9, padding: 8, backgroundColor: "rgba(23,37,30,.88)" },
   noticeText: { color: "white", fontSize: 11, fontWeight: "700" },
-  focus: { position: "absolute", right: 10, bottom: 10, minHeight: 44, borderRadius: 10, paddingHorizontal: 12, justifyContent: "center", backgroundColor: "white", borderWidth: 1, borderColor: lightTheme.colors.border },
+  focus: { position: "absolute", right: 14, bottom: 14, minHeight: 46, borderRadius: 16, paddingHorizontal: 16, justifyContent: "center", backgroundColor: lightTheme.colors.surface, borderWidth: 1, borderColor: lightTheme.colors.border, shadowColor: lightTheme.colors.ink, shadowOpacity: 0.12, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 4 },
   focusText: { color: lightTheme.colors.primary, fontSize: 12, fontWeight: "900" },
 });

@@ -53,11 +53,12 @@ export function SignInScreen() {
 }
 const styles = StyleSheet.create({
   page: { flex: 1, backgroundColor: lightTheme.colors.background },
-  content: { padding: 24, gap: 16 },
+  content: { padding: 28, gap: 20, justifyContent: "center", flexGrow: 1 },
   title: {
-    fontSize: 28,
+    fontSize: 34,
     fontWeight: "800",
     color: lightTheme.colors.text,
-    marginBottom: 8,
+    marginBottom: 10,
+    letterSpacing: -0.7,
   },
 });

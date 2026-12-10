@@ -17,7 +17,8 @@ export function PageHeader({
 }
 
 const styles = StyleSheet.create({
-  wrap: { gap: 5, marginBottom: 4 },
-  title: { color: lightTheme.colors.text, fontSize: 28, lineHeight: 34, fontWeight: "800" },
-  subtitle: { color: lightTheme.colors.muted, fontSize: 14, lineHeight: 20 },
+  wrap: { gap: 5, marginBottom: 6, paddingTop: 2 },
+  eyebrow: { width: 28, height: 4, borderRadius: 2, backgroundColor: lightTheme.colors.ink },
+  title: { color: lightTheme.colors.text, fontSize: 30, lineHeight: 36, fontWeight: "800", letterSpacing: -0.8 },
+  subtitle: { color: lightTheme.colors.muted, fontSize: 14, lineHeight: 20, maxWidth: 520 },
 });

@@ -46,11 +46,11 @@ export function Button({
 }
 const styles = StyleSheet.create({
   button: {
-    minHeight: 48,
-    borderRadius: lightTheme.radius.md,
+    minHeight: 50,
+    borderRadius: 4,
     paddingHorizontal: lightTheme.spacing.md,
     justifyContent: "center",
     alignItems: "center",
   },
-  text: { fontWeight: "700", fontSize: 16 },
+  text: { fontWeight: "800", fontSize: 14, letterSpacing: 0.1 },
 });

@@ -43,10 +43,10 @@ export function SmartRouteMap({ places }: { places: Place[] }) {
 }
 
 const styles = StyleSheet.create({
-  container: { height: 280, borderRadius: 14, overflow: "hidden", borderWidth: 1, borderColor: lightTheme.colors.border, backgroundColor: lightTheme.colors.map, position: "relative" },
+  container: { height: 320, borderRadius: 22, overflow: "hidden", borderWidth: 1, borderColor: lightTheme.colors.border, backgroundColor: lightTheme.colors.map, position: "relative", shadowColor: lightTheme.colors.ink, shadowOpacity: 0.08, shadowRadius: 18, shadowOffset: { width: 0, height: 8 }, elevation: 3 },
   toolbar: { position: "absolute", top: 10, left: 10, right: 10, minHeight: 46, borderRadius: 10, paddingHorizontal: 10, backgroundColor: "rgba(255,255,255,0.97)", flexDirection: "row", alignItems: "center", justifyContent: "space-between", borderWidth: 1, borderColor: lightTheme.colors.border },
   mapTitle: { flexDirection: "row", alignItems: "center", gap: 6 },
   label: { color: lightTheme.colors.text, fontSize: 12, fontWeight: "700" },
-  link: { minHeight: 44, borderRadius: 8, paddingHorizontal: 10, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 6, backgroundColor: lightTheme.colors.primary },
+  link: { minHeight: 44, borderRadius: 14, paddingHorizontal: 14, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 6, backgroundColor: lightTheme.colors.primary },
   linkText: { color: "white", fontSize: 11, fontWeight: "700" },
 });

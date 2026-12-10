@@ -58,15 +58,16 @@ export function DateField({
   );
 }
 const styles = StyleSheet.create({
-  wrap: { gap: 6 },
-  label: { color: lightTheme.colors.text, fontWeight: "600" },
+  wrap: { gap: 8 },
+  label: { color: lightTheme.colors.text, fontWeight: "800", fontSize: 13 },
   field: {
-    minHeight: 48,
+    minHeight: 52,
     justifyContent: "center",
-    paddingHorizontal: 12,
+    paddingHorizontal: 16,
     borderWidth: 1,
     borderColor: lightTheme.colors.border,
-    borderRadius: 12,
+    borderRadius: lightTheme.radius.lg,
+    backgroundColor: lightTheme.colors.surface,
   },
   disabled: { opacity: 0.5 },
   value: { color: lightTheme.colors.text },

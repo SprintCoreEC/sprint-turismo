@@ -32,7 +32,6 @@ export function BottomNavigation({
             <View style={styles.iconWrap}>
               <Ionicons name={selected ? icons[tab] : `${icons[tab]}-outline` as keyof typeof Ionicons.glyphMap} size={21} color={selected ? lightTheme.colors.primary : lightTheme.colors.muted} />
             </View>
-            <Text style={[styles.label, selected && styles.labelActive]}>{tab}</Text>
           </Pressable>
         );
       })}
@@ -43,19 +42,27 @@ export function BottomNavigation({
 const styles = StyleSheet.create({
   wrap: {
     width: "100%",
-    maxWidth: 760,
+    maxWidth: 360,
     alignSelf: "center",
-    minHeight: 70,
+    minHeight: 60,
+    marginHorizontal: 14,
+    marginBottom: 8,
     flexDirection: "row",
     alignItems: "center",
-    borderTopWidth: 1,
-    borderTopColor: lightTheme.colors.border,
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: "#E7E7E7",
     backgroundColor: lightTheme.colors.surface,
+    shadowColor: lightTheme.colors.ink,
+    shadowOpacity: 0.14,
+    shadowRadius: 18,
+    shadowOffset: { width: 0, height: 7 },
+    elevation: 8,
   },
-  item: { flex: 1, minHeight: 58, alignItems: "center", justifyContent: "center", gap: 3 },
-  indicator: { width: 20, height: 3, borderRadius: 2, backgroundColor: "transparent" },
-  indicatorActive: { backgroundColor: lightTheme.colors.primary },
-  iconWrap: { width: 32, height: 26, alignItems: "center", justifyContent: "center" },
-  label: { color: lightTheme.colors.muted, fontSize: 11, fontWeight: "600" },
-  labelActive: { color: lightTheme.colors.primary },
+  item: { flex: 1, minHeight: 58, alignItems: "center", justifyContent: "center", position: "relative" },
+  indicator: { position: "absolute", bottom: -1, width: 0, height: 0, backgroundColor: "transparent" },
+  indicatorActive: { width: 32, height: 5, borderRadius: 5, backgroundColor: lightTheme.colors.ink },
+  iconWrap: { width: 34, height: 34, borderRadius: 10, alignItems: "center", justifyContent: "center" },
+  label: { display: "none" },
+  labelActive: { display: "none" },
 });
